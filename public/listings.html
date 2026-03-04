@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boat Listings</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>SEARCH BOATS BY FILTER</h1>
+      <div class="hr"></div>
+    </div>
+
+    <div id="filtersCard" class="card filters">
+      <div class="filters-grid">
+        <div class="filter-block">
+          <p class="filter-title">Length (ft)</p>
+          <div class="range-row">
+            <input id="minLength" type="number" placeholder="Min" min="0" step="1" />
+            <input id="maxLength" type="number" placeholder="Max" min="0" step="1" />
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <p class="filter-title">Price (USD)</p>
+          <div class="range-row">
+            <input id="minPrice" type="number" placeholder="Min" min="0" step="1000" />
+            <input id="maxPrice" type="number" placeholder="Max" min="0" step="1000" />
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <p class="filter-title">Year</p>
+          <div class="range-row">
+            <input id="minYear" type="number" placeholder="Min" min="1900" step="1" />
+            <input id="maxYear" type="number" placeholder="Max" min="1900" step="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="select-row">
+        <div class="select-field">
+          <label for="make">Make</label>
+          <select id="make">
+            <option value="">- Select -</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="check-row check-row-lean">
+        <div class="check-group">
+          <label>Condition</label>
+          <div class="checkes">
+            <label class="chk"><input name="condition" type="radio" value="New" checked /> New</label>
+            <label class="chk"><input name="condition" type="radio" value="Used" /> Used</label>
+            <label class="chk"><input name="condition" type="radio" value="" /> Any</label>
+          </div>
+        </div>
+
+        <button id="searchBtn" class="btn btn-search" title="Search">
+          Search <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>OUR LISTINGS</h2>
+      <div class="hr"></div>
+    </div>
+
+    <div class="results-top">
+      <div>
+        <div class="results-meta"><strong>Search Results</strong></div>
+        <div class="results-meta" id="foundText">Loading…</div>
+      </div>
+      <div class="results-meta" id="pageText"></div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <div id="pagination" class="pagination"></div>
+
+    <div id="status" class="loading" style="display:none">Loading…</div>
+    <div id="error" class="error" style="display:none"></div>
+  </div>
+
+  <script type="module" src="/listings.js"></script>
+</body>
+</html>
